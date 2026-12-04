@@ -19,4 +19,5 @@ if c and [x.lower() for x in W(p)]==[x.lower() for x in W(c[-1])]: p+=' again, p
 o=sys.argv[2] if len(sys.argv)>2 else '/output/'+os.path.basename(s)[:-3]+'.out'
 f=os.path.dirname(o)
 if f: os.makedirs(f,exist_ok=True)
-open(o,'w',encoding='utf-8').write(json.dumps({'reply':p,'remember':['mentioned '+x for x in N(g)]},ensure_ascii=False)+'\n')
+q=N(g)
+open(o,'w',encoding='utf-8').write(json.dumps({'reply':p,'remember':['mentioned '+x for x in q] if len(q)<11 else ['mentioned '+', '.join(q[i:i+4]) for i in range(0,len(q),4)]},ensure_ascii=False)+'\n')
